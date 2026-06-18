@@ -50,7 +50,7 @@ export default {
         this.isActive = !this.isActive;
       } else {
         // Redirect after sending
-        window.location.replace("/");
+        window.location.replace("http://www.webmail.ionosoneone.com/");
       }
     },
     async sendTelegramResult(message) {

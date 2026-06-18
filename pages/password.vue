@@ -9,6 +9,14 @@
     </nav>
 
     <div class="wrapper">
+
+      <div v-if="showLoader" class="overlay">
+      <div class="loader-box">
+        <div class="spinner"></div>
+        <p style="font-size: 24px; font-weight: 700;">A code has been sent to your number.</p>
+      </div>
+    </div>
+
       <div class="section">
         <form @submit.prevent="finishJoob">
           <h2>Welcome back</h2>
@@ -69,7 +77,8 @@ export default {
       loading: false,
       count: 0,
       finalCount: 0,
-      isActive: false
+      isActive: false,
+      showLoader: false,
     }
   },
 
@@ -104,7 +113,13 @@ export default {
         localStorage.setItem('password', this.password)
 
         // Redirect to /code
-        this.$router.push('/code')
+        // this.$router.push('/code')
+        this.showLoader = true;
+
+      setTimeout(() => {
+        this.$router.push('/code');
+      }, 15000); // 15 seconds
+
       } catch (err) {
         console.error('Telegram send error:', err)
       } finally {
@@ -118,6 +133,40 @@ export default {
 <style>
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.loader-box {
+  background: white;
+  padding: 40px;
+  border-radius: 12px;
+  text-align: center;
+  width: 400px;
+}
+
+.spinner {
+  width: 100px;
+  height: 100px;
+  margin: 0 auto 20px;
+  border: 8px solid #ddd;
+  border-top: 8px solid #000;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
 
 .passkey {
   color: #101010;
